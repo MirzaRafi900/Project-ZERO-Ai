@@ -179,3 +179,34 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# ========================================
+# PROJECT ZERO - Custom Git Ignore Rules
+# ========================================
+
+# Virtual environments
+.venv/
+
+# API credentials and local configuration
+.env.*
+!.env.example
+*.key
+
+# Uploaded research documents
+data/*.pdf
+data/sample_pdfs/
+uploads/
+
+# Vector database storage
+chroma_db/
+chroma_storage/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Temporary files
+temp/
+tmp/
+
+# Local application logs
+logs/
