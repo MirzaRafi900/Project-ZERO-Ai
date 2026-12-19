@@ -1,13 +1,21 @@
 import streamlit as st
 import pymupdf
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+LOGO_PATH = BASE_DIR / "assets" / "zero_logo.png"
+ICON_PATH = BASE_DIR / "assets" / "zero_icon.png"
 
 st.set_page_config(
-    page_title= "ZERO AI",
-    page_icon= "🤖",
-    layout= "wide"
+    page_title="ZERO AI",
+    page_icon=str(ICON_PATH),
+    layout="wide"
 )
 
-st.title("🤖 ZERO")
+st.image(
+    str(LOGO_PATH),
+    width=200
+)
 st.subheader("Zenith Engine for Retrieval and organization")
 
 st.write(
@@ -35,10 +43,11 @@ if uploaded_file is not None:
 
     #Extract tect from all pages of the pdf file
 
-    extract-text = ""
+    extracted_text = ""
 
     for page in pdf_document:
         extracted_text += page.get_text()
+
 
     pdf_document.close()
 
@@ -47,7 +56,7 @@ if uploaded_file is not None:
     st.subheader("📄 Extracted Document Text")
 
     if extracted_text.strip():
-        st.text_are(
+        st.text_area(
             "Document Content:",
             extracted_text,
             height=400
