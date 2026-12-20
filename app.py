@@ -1,6 +1,7 @@
 import streamlit as st
 import pymupdf
 from pathlib import Path
+from src.text_chunker import chunk_text
 
 BASE_DIR = Path(__file__).resolve().parent
 LOGO_PATH = BASE_DIR / "assets" / "zero_logo.png"
@@ -56,6 +57,20 @@ if uploaded_file is not None:
     st.subheader("📄 Extracted Document Text")
 
     if extracted_text.strip():
+
+        chunks = chunk_text(extracted_text, chunk_size=500, overlap=50)
+
+        st.subheader("📄 Text Chunking")
+
+        st.success(
+            f"Text has been chunked into {len(chunks)} chunks."
+        )
+
+        for index, chunk in enumerate(chunks):
+            with st.expander(f"Chunk {index + 1}"):
+                st.write(chunk)
+
+
         st.text_area(
             "Document Content:",
             extracted_text,
